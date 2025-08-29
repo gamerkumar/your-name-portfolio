@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandeep Kumar - Narrative Game Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            color: #f0f0f0;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .header .contact {
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .portfolio-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .portfolio-card .meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .dialogue-sample {
+            background: #f1f3f4;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #4285f4;
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #1a73e8;
+            margin-bottom: 5px;
+        }
+
+        .narrative-text {
+            color: #5f6368;
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+        }
+
+        .experience-timeline {
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sandeep Kumar</h1>
+            <div class="subtitle">Senior Narrative Game Designer & Product Manager</div>
+            <div class="contact">
+                📧 sandeep.gameloft@hotmail.com | 📱 91 8393937999 | 📍 Dehradun, India<br>
+                🔗 linkedin.com/in/gamersandy
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-tab" onclick="showSection('portfolio')">Narrative Portfolio</button>
+            <button class="nav-tab" onclick="showSection('characters')">Character Design</button>
+            <button class="nav-tab" onclick="showSection('worldbuilding')">World Building</button>
+            <button class="nav-tab" onclick="showSection('dialogue')">Dialogue Samples</button>
+            <button class="nav-tab" onclick="showSection('experience')">Game Experience</button>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="content-section active">
+            <h2>Narrative Design Philosophy</h2>
+            <p>As a Senior Game Designer with over 10 years in the industry, I've evolved from creating game mechanics to crafting immersive narratives that resonate with diverse global audiences. My approach combines data-driven player insights with emotionally compelling storytelling.</p>
+            
+            <h3 style="margin-top: 30px;">Core Narrative Strengths</h3>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>Interactive Storytelling</h4>
+                    <p>Branching narratives that respond to player choices</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Character Development</h4>
+                    <p>Creating memorable characters with depth and agency</p>
+                </div>
+                <div class="skill-card">
+                    <h4>World Building</h4>
+                    <p>Immersive environments with rich lore and history</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Cross-Cultural Narratives</h4>
+                    <p>Stories that resonate globally while respecting local contexts</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Key Achievements in Narrative Design</h3>
+            <ul style="margin-top: 15px; line-height: 1.8;">
+                <li>🎯 <strong>20% increase in player engagement</strong> through compelling storylines and character development (Western Outdoor Interactive)</li>
+                <li>🎮 <strong>30+ games conceptualized</strong> with narrative focus, including story-driven mobile and online experiences</li>
+                <li>🌍 <strong>Global audience reach</strong> with games published across Android, iOS, and web platforms</li>
+                <li>👥 <strong>Cross-functional collaboration</strong> with artists, developers, and marketing teams to bring narratives to life</li>
+                <li>📈 <strong>15% retention improvement</strong> through strategic narrative updates and character-driven content</li>
+            </ul>
+        </div>
+
+        <!-- Narrative Portfolio Section -->
+        <div id="portfolio" class="content-section">
+            <h2>Narrative Portfolio</h2>
+            <p>A collection of my narrative design work, showcasing character development, world-building, and interactive storytelling across various game projects.</p>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <h3>Tarzan: Legacy of the Jungle</h3>
+                    <div class="meta">Mobile Adventure Game | Western Outdoor Interactive | 2017</div>
+                    <p><strong>Narrative Challenge:</strong> Reimagining the classic Tarzan story for modern mobile gaming audiences while respecting the original mythology.</p>
+                    <p><strong>My Contribution:</strong> Developed a coming-of-age narrative focusing on Tarzan's evolution from jungle protector to bridge between civilizations.</p>
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Character progression tied to emotional growth</li>
+                        <li>Environmental storytelling through jungle exploration</li>
+                        <li>Multi-generational narrative spanning Tarzan's legacy</li>
+                    </ul>
+                    <button class="download-btn" onclick="downloadSample('tarzan-narrative')">Download Full Narrative Doc</button>
+                </div>
+
+                <div class="portfolio-card">
+                    <h3>Paddle Pop: The Great Adventure</h3>
+                    <div class="meta">Brand Integration Game | Zapak Digital | 2013</div>
+                    <p><strong>Narrative Challenge:</strong> Creating an engaging adventure story that naturally integrates brand elements without feeling like advertising.</p>
+                    <p><strong>My Contribution:</strong> Designed a hero's journey narrative where the magical ice cream becomes a tool for overcoming challenges and helping others.</p>
+                    <p><strong>Innovation:</strong> Pioneered "Brand-Story Symbiosis" - where brand elements enhance rather than interrupt the narrative flow.</p>
+                    <button class="download-btn" onclick="downloadSample('paddlepop-narrative')">View Narrative Framework</button>
+                </div>
+
+                <div class="portfolio-card">
+                    <h3>5 Star: Defenders of the Great Wall</h3>
+                    <div class="meta">Historical Action Game | Zapak Digital | 2013</div>
+                    <p><strong>Narrative Challenge:</strong> Balancing historical accuracy with engaging gameplay in a culturally sensitive context.</p>
+                    <p><strong>My Contribution:</strong> Researched and developed historically-grounded character backstories, incorporating authentic cultural elements and period-appropriate dialogue.</p>
+                    <p><strong>Cultural Approach:</strong> Collaborated with cultural consultants to ensure respectful representation of Chinese history and values.</p>
+                    <button class="download-btn" onclick="downloadSample('greatwall-narrative')">Explore Historical Research</button>
+                </div>
+
+                <div class="portfolio-card">
+                    <h3>Cricket Champions: The Pietersen Chronicles</h3>
+                    <div class="meta">Sports Simulation | Gameloft | 2007</div>
+                    <p><strong>Narrative Innovation:</strong> One of the first mobile cricket games to feature a career mode with personal story elements.</p>
+                    <p><strong>My Contribution:</strong> Developed a rise-to-fame narrative structure that motivated players through personal achievement milestones.</p>
+                    <p><strong>Player Psychology:</strong> Used narrative rewards to enhance the typical sports game progression system.</p>
+                    <button class="download-btn" onclick="downloadSample('cricket-narrative')">See Career Mode Design</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Design Section -->
+        <div id="characters" class="content-section">
+            <h2>Character Development & Personality Design</h2>
+            <p>Creating memorable characters requires understanding psychology, player motivation, and cultural context. Here are examples of my character development process.</p>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <h3>Kaia - The Jungle Guardian</h3>
+                    <div class="meta">From "Tarzan: Legacy of the Jungle"</div>
+                    <p><strong>Role:</strong> Female deuteragonist and Tarzan's equal, not sidekick</p>
+                    <p><strong>Background:</strong> Last survivor of an ancient tribe that protected the jungle's sacred groves. Kaia possesses deep knowledge of jungle magic and serves as the bridge between the mystical and practical worlds.</p>
+                    <p><strong>Character Arc:</strong> Begins as a lone guardian carrying the weight of her people's legacy. Through her partnership with Tarzan, she learns that preserving tradition can coexist with embracing change.</p>
+                    <p><strong>Personality Traits:</strong></p>
+                    <ul>
+                        <li><strong>Wisdom:</strong> Ancient knowledge beyond her years</li>
+                        <li><strong>Independence:</strong> Self-reliant but learning to trust others</li>
+                        <li><strong>Compassion:</strong> Deep empathy for all living things</li>
+                        <li><strong>Inner Conflict:</strong> Duty to the past vs. hope for the future</li>
+                    </ul>
+                    <p><strong>Player Connection:</strong> Represents the player's desire for both adventure and belonging, appealing particularly to players who value environmental consciousness and cultural heritage.</p>
+                </div>
+
+                <div class="portfolio-card">
+                    <h3>Captain Zhou Wei</h3>
+                    <div class="meta">From "5 Star: Defenders of the Great Wall"</div>
+                    <p><strong>Role:</strong> Mentor figure and strategic commander</p>
+                    <p><strong>Background:</strong> A veteran defender of the Great Wall who has witnessed the rise and fall of dynasties. Zhou Wei combines military expertise with philosophical wisdom, often quoting Sun Tzu and ancient Chinese strategists.</p>
+                    <p><strong>Character Development:</strong> Initially appears as a stern taskmaster, but reveals deep caring for his soldiers and profound respect for the wall he's sworn to protect.</p>
+                    <p><strong>Unique Voice:</strong> Speaks in measured, thoughtful sentences punctuated with historical references. Uses metaphors from nature and architecture to explain complex strategies.</p>
+                    <p><strong>Cultural Authenticity:</strong> Developed with input from Chinese cultural consultants to ensure respectful representation of historical military leadership.</p>
+                </div>
+
+                <div class="portfolio-card">
+                    <h3>The Mysterio Twins - Spark & Shadow</h3>
+                    <div class="meta">Original Character Concept for Multiplayer Adventure</div>
+                    <p><strong>Concept:</strong> Twin characters who embody opposite elements but must work together</p>
+                    <p><strong>Spark (Fire Twin):</strong></p>
+                    <ul>
+                        <li>Impulsive, optimistic, loves taking risks</li>
+                        <li>Powers manifest as light and heat abilities</li>
+                        <li>Speaks quickly, uses lots of exclamation points</li>
+                        <li>Character growth: Learning patience and strategy</li>
+                    </ul>
+                    <p><strong>Shadow (Ice Twin):</strong></p>
+                    <ul>
+                        <li>Cautious, analytical, prefers planning</li>
+                        <li>Powers involve ice, darkness, and stealth</li>
+                        <li>Speaks deliberately, often questions things</li>
+                        <li>Character growth: Learning to trust instincts</li>
+                    </ul>
+                    <p><strong>Narrative Function:</strong> Represents the player's internal conflict between action and reflection, suitable for both single-player (switching between personalities) and co-op gameplay.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- World Building Section -->
+        <div id="worldbuilding" class="content-section">
+            <h2>World Building & Environmental Storytelling</h2>
+            <p>Creating immersive game worlds requires layering history, culture, geography, and social structures. Here's how I approach comprehensive world design.</p>
+
+            <div class="portfolio-card" style="margin-bottom: 30px;">
+                <h3>The Verdant Archipelago</h3>
+                <div class="meta">Fantasy World Concept | Personal Project</div>
+                
+                <h4>Core Concept</h4>
+                <p>A chain of floating islands suspended above an endless ocean, where different islands represent different stages of ecological and social development.</p>
+                
+                <h4>Geography & Physics</h4>
+                <ul>
+                    <li><strong>Floating Mechanism:</strong> Islands are kept aloft by crystalline formations that absorb and redirect gravitational energy</li>
+                    <li><strong>Weather Patterns:</strong> Storms flow between islands, carrying both resources and dangers</li>
+                    <li><strong>Unique Flora/Fauna:</strong> Flying creatures and plants that have adapted to the aerial environment</li>
+                </ul>
+
+                <h4>Cultural Layers</h4>
+                <p><strong>The Sky Shepherds:</strong> Nomadic people who travel between islands on trained flying creatures, serving as messengers and traders.</p>
+                <p><strong>The Root Keepers:</strong> Communities that tend the crystal formations, considered sacred guardians of the islands' stability.</p>
+                <p><strong>The Fallen:</strong> Descendants of those who fell from the islands, now living on floating debris and seeking redemption.</p>
+
+                <h4>Historical Timeline</h4>
+                <ul>
+                    <li><strong>Age of Ascension:</strong> When the islands first rose from the sea due to magical catastrophe</li>
+                    <li><strong>The Great Drift:</strong> Period when islands moved apart, forcing societies to adapt or perish</li>
+                    <li><strong>Era of the Sky Roads:</strong> Current period where trade routes have been established between stable islands</li>
+                </ul>
+
+                <h4>Environmental Storytelling Elements</h4>
+                <ul>
+                    <li>Ancient ruins that tell the story of the ground-dwelling civilization</li>
+                    <li>Crystal formations that change color based on the island's "health"</li>
+                    <li>Weather patterns that reflect the emotional state of the world</li>
+                    <li>Architectural styles that show adaptation to aerial living</li>
+                </ul>
+            </div>
+
+            <div class="portfolio-card">
+                <h3>Neo-Mumbai 2087</h3>
+                <div class="meta">Cyberpunk Setting | Conceptual Design</div>
+                
+                <h4>Vision Statement</h4>
+                <p>A vertical megacity where traditional Indian culture has merged with advanced technology, creating unique social dynamics and aesthetic blends.</p>
+
+                <h4>Social Stratification</h4>
+                <p><strong>Cloud District:</strong> Elite living in sky-scrapers above the pollution, maintaining traditional values through advanced tech.</p>
+                <p><strong>Grid Level:</strong> Middle class navigating between digital and physical worlds, often caught between tradition and progress.</p>
+                <p><strong>Under-City:</strong> Tech-savvy communities that have created their own underground economy and culture.</p>
+
+                <h4>Cultural Integration</h4>
+                <ul>
+                    <li>Digital rangoli patterns that change based on community mood</li>
+                    <li>AI-powered street vendors selling both traditional foods and nutrient pills</li>
+                    <li>Holographic festivals that blend ancient celebrations with virtual reality</li>
+                    <li>Temple-servers: monks who have integrated spiritual practices with data management</li>
+                </ul>
+
+                <h4>Narrative Potential</h4>
+                <p>This setting allows exploration of themes like technological progress vs. cultural preservation, digital divide and social inequality, and the question of what makes us human in an increasingly digital world.</p>
+            </div>
+        </div>
+
+        <!-- Dialogue Samples Section -->
+        <div id="dialogue" class="content-section">
+            <h2>Interactive Dialogue & Character Voice</h2>
+            <p>Effective game dialogue must serve multiple functions: advancing plot, revealing character, providing player choice, and maintaining pacing. Here are examples of my dialogue writing across different contexts.</p>
+
+            <div class="portfolio-card">
+                <h3>Character Introduction Dialogue</h3>
+                <div class="meta">First Meeting - Kaia & Player Character</div>
+                
+                <div class="dialogue-sample">
+                    <div class="narrative-text">[Player approaches a clearing where vines seem to move on their own. Suddenly, a figure drops from the canopy above.]</div>
+                    
+                    <div class="character-name">KAIA:</div>
+                    <p>You walk like the earth itself is crying out in pain.</p>
+                    
+                    <div class="character-name">PLAYER OPTIONS:</div>
+                    <p><strong>A.</strong> "Who are you? How did you get up there?"</p>
+                    <p><strong>B.</strong> "I didn't hear you coming. Impressive."</p>
+                    <p><strong>C.</strong> "The earth? What are you talking about?"</p>
+                    
+                    <div class="character-name">KAIA (if Option A):</div>
+                    <p>Names are earned in the deep jungle, not given at first meeting. As for how... <em>[gestures to the vines]</em> ...the forest and I understand each other.</p>
+                    
+                    <div class="character-name">KAIA (if Option B):</div>
+                    <p>The jungle taught me that observation without presence is the highest skill. You've been watched since you crossed the river, three miles back.</p>
+                    
+                    <div class="character-name">KAIA (if Option C):</div>
+                    <p>Every step you take leaves scars that speak of haste and carelessness. The earth remembers those who respect it... and those who don't.</p>
+                </div>
+
+                <h4>Dialogue Design Notes:</h4>
+                <ul>
+                    <li><strong>Character Voice:</strong> Kaia speaks in metaphors and references her connection to nature</li>
+                    <li><strong>Player Agency:</strong> Each response option reveals different aspects of the player character's personality</li>
+                    <li><strong>Information Gating:</strong> Kaia reveals information gradually, creating intrigue</li>
+                    <li><strong>Environmental Integration:</strong> Dialogue references the specific location and situation</li>
+                </ul>
+            </div>
+
+            <div class="portfolio-card">
+                <h3>Conflict Resolution Dialogue</h3>
+                <div class="meta">Captain Zhou Wei - Strategy Discussion</div>
+                
+                <div class="dialogue-sample">
+                    <div class="narrative-text">[The war room is tense. Reports of enemy movements have arrived, and a decision must be made.]</div>
+                    
+                    <div class="character-name">CAPTAIN ZHOU WEI:</div>
+                    <p>The enemy advances like water finding the path of least resistance. We have three choices, and each carries the weight of a thousand souls.</p>
+                    
+                    <div class="character-name">LIEUTENANT:</div>
+                    <p>Sir, we could reinforce the eastern gate, but it would leave the north vulnerable.</p>
+                    
+                    <div class="character-name">CAPTAIN ZHOU WEI:</div>
+                    <p><em>[studying the map]</em> Sun Tzu wrote: 'He who knows when to fight and when not to fight will be victorious.' But he also said: 'Know yourself and know your enemy.' <em>[looks up]</em> What do we truly know of ourselves in this moment?</p>
+                    
+                    <div class="character-name">PLAYER OPTIONS:</div>
+                    <p><strong>A.</strong> "We know we're outgunned but not outthought."</p>
+                    <p><strong>B.</strong> "We know our duty is to the wall, above all else."</p>
+                    <p><strong>C.</strong> "We know that hesitation here could cost us everything."</p>
+                </div>
+
+                <h4>Dialogue Craft Elements:</h4>
+                <ul>
+                    <li><strong>Cultural Authenticity:</strong> References to Sun Tzu feel natural to the character</li>
+                    <li><strong>Tension Building:</strong> High stakes decision creates urgency</li>
+                    <li><strong>Leadership Voice:</strong> Zhou Wei speaks with authority but invites collaboration</li>
+                    <li><strong>Player Values:</strong> Each option represents different approaches to leadership</li>
+                </ul>
+            </div>
+
+            <div class="portfolio-card">
+                <h3>Humor & Character Building</h3>
+                <div class="meta">Spark & Shadow Twins - Sibling Dynamic</div>
+                
+                <div class="dialogue-sample">
+                    <div class="narrative-text">[The twins stand before a locked door with ancient symbols.]</div>
+                    
+                    <div class="character-name">SPARK:</div>
+                    <p>Ooh, mysterious ancient door! I bet if I just heat up these symbols really quickly—</p>
+                    
+                    <div class="character-name">SHADOW:</div>
+                    <p>—you'll probably melt whatever mechanism keeps it closed and trap us here forever.</p>
+                    
+                    <div class="character-name">SPARK:</div>
+                    <p>Or I'll create a beautiful light show that reveals the secret! Come on, where's your sense of adventure?</p>
+                    
+                    <div class="character-name">SHADOW:</div>
+                    <p>I left it in the same place you left your sense of caution. Probably somewhere around the third disaster we barely escaped today.</p>
+                    
+                    <div class="character-name">SPARK:</div>
+                    <p><em>[grinning]</em> Those weren't disasters, those were... enthusiastic learning experiences!</p>
+                    
+                    <div class="character-name">SHADOW:</div>
+                    <p><em>[despite themselves, smiling slightly]</em> Fine. But this time, let me study the symbols first. Some of us appreciate the elegance of a plan that doesn't involve explosions.</p>
+                </div>
+
+                <h4>Character Dynamics:</h4>
+                <ul>
+                    <li><strong>Sibling Chemistry:</strong> Natural back-and-forth that feels authentic</li>
+                    <li><strong>Exposition Through Banter:</strong> Previous adventures referenced casually</li>
+                    <li><strong>Complementary Personalities:</strong> Each character's traits highlighted through contrast</li>
+                    <li><strong>Player Relatability:</strong> Many players will relate to sibling dynamics</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game Experience Section -->
+        <div id="experience" class="content-section">
+            <h2>Game Development Experience</h2>
+            <p>10+ years of hands-on experience in game design, product management, and narrative development across multiple platforms and genres.</p>
+
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <h3>Senior Product Manager - MadOverGames LLC</h3>
+                    <div class="meta">October 2018 - August 2019 | Mohali, Chandigarh</div>
+                    <p><strong>Narrative Leadership:</strong> Led narrative design for 3 mobile games with 5M+ combined downloads</p>
+                    <ul>
+                        <li>Developed character-driven progression systems that increased player engagement by 20%</li>
+                        <li>Created narrative frameworks for live operations and seasonal events</li>
+                        <li>Collaborated with marketing teams to develop story-driven promotional campaigns</li>
+                        <li>Managed portfolio of 5 projects with combined revenue increase of $2M annually</li>
+                    </ul>
+                    <p><strong>Key Innovation:</strong> Pioneered "Narrative-Driven Retention" strategy, using character development milestones to improve 7-day retention by 15%</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Senior Game Designer - Western Outdoor Interactive</h3>
+                    <div class="meta">March 2015 - September 2018 | Mumbai, India</div>
+                    <p><strong>Narrative Specialization:</strong> Focused on story-driven game design for IFE (In-Flight Entertainment) systems</p>
+                    <ul>
+                        <li>Designed 5 narrative-focused games for Linux & Android platforms</li>
+                        <li>Created culturally-sensitive content for international airline passengers</li>
+                        <li>Developed "Tarzan Rescue Run" with branching storyline and character progression</li>
+                        <li>Achieved 20% increase in user engagement through
